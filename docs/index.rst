@@ -70,8 +70,8 @@ You can define these options if you need to change them:
 
     .. code-block:: xml
 
+        <?xml version="1.0" encoding="UTF-8" ?>
         <!-- config/packages/knp_menu.xml -->
-        <?xml version="1.0" charset="UTF-8" ?>
         <container xmlns="http://symfony.com/schema/dic/services"
             xmlns:knp-menu="http://knplabs.com/schema/dic/menu">
 
