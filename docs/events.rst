@@ -19,12 +19,12 @@ to allow other parts of your application to add more stuff to it.
 
     use App\Event\ConfigureMenuEvent;
     use Knp\Menu\FactoryInterface;
-    use Symfony\Contracts\EventDispatcher\EventDispatcherInterface:
+    use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
     class MainBuilder
     {
         private $factory;
-        private $eventDispatcher
+        private $eventDispatcher;
 
         public function __construct(FactoryInterface $factory, EventDispatcherInterface $eventDispatcher)
         {
@@ -61,7 +61,7 @@ it will hold the menu being created and the factory.
 
     use Knp\Menu\FactoryInterface;
     use Knp\Menu\ItemInterface;
-    use Symfony\Component\EventDispatcher\Event;
+    use Symfony\Contracts\EventDispatcher\Event;
 
     class ConfigureMenuEvent extends Event
     {
@@ -127,7 +127,8 @@ You can now register the listener.
     services:
         app.admin_configure_menu_listener:
             class: Acme\AdminBundle\EventListener\ConfigureMenuListener
-            tags: [kernel.event_listener]
+            tags:
+                - { name: kernel.event_listener, event: app.menu_configure, method: __invoke }
 
 
 You could also create your listener as a subscriber and use the ``kernel.event_subscriber``
