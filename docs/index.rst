@@ -226,6 +226,7 @@ More Advanced Stuff
     i18n
     events
     custom_renderer
+    custom_voter
     custom_provider
     disabling_providers
 
